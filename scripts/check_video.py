@@ -33,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--cover")
-    ap.add_argument("--expect", default="1080x1440")
+    ap.add_argument("--expect", default="1440x1080")
     args = ap.parse_args()
     issues, notes = [], []
     p = Path(args.video)
@@ -76,8 +76,8 @@ def main():
             ci = probe(c)
             s = ci["streams"][0] if ci and ci["streams"] else {}
             print(f"封面 {s.get('width')}x{s.get('height')}")
-            if (s.get("width"), s.get("height")) != (1080, 1440):
-                notes.append("封面不是模板规格 1080x1440")
+            if (s.get("width"), s.get("height")) != (1440, 1080):
+                notes.append("封面不是模板规格 1440x1080")
     for n in notes:
         print(f"△ {n}")
     for i in issues:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""抖音封面模板 v1（2026-12-24）。
+"""「六月」抖音封面模板定版 v1（2026-12-24）。
 
-规格：1080x1440（3:4，抖音封面展示比例）。
+规格：1440x1080（4:3，用户指定）。
 版式：深色底 + 顶部机型/题材小标签 + 中部大标题（最多3行）+ 底部收益小字。
 安全区：四边留 72px，标题不贴边；大字不与视频标题整句重复，只留钩子。
 配色：底 #101418，标题白字，关键词高亮 #FFD23F，标签底 #FFD23F 黑字。
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-W, H, MARGIN = 1080, 1440, 72
+W, H, MARGIN = 1440, 1080, 72
 BG, FG, ACCENT = (16, 20, 24), (255, 255, 255), (255, 210, 63)
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
