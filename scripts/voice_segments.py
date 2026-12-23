@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """分段配音 + 字幕时间轴生成。
 
-音色：通过环境变量 MUSE_VOICE 或 --voice 指定你自己设定的音色，显式选用，不用系统 default。
+配音引擎：优先让 AI 用自带配音逐段合成，--merge-only 只合并；本机 Muse 环境也可直接合成（--voice 指定音色）。
 
 用法：
   python3 voice_segments.py segments.json --out-dir voice_out
@@ -41,6 +41,8 @@ def main() -> int:
     ap.add_argument("--voice", default=DEFAULT_VOICE,
                     help="你的音色（或设环境变量 MUSE_VOICE）")
     ap.add_argument("--language", default="zh")
+    ap.add_argument("--merge-only", action="store_true",
+                    help="不合成：AI 已用自带配音引擎逐段生成音频（segments 里给 audio 路径），只合并+字幕时间轴")
     args = ap.parse_args()
 
     data = json.loads(Path(args.script).read_text(encoding="utf-8"))
@@ -56,11 +58,16 @@ def main() -> int:
         speed = int(seg.get("speed", 100))
         gap = float(seg.get("gap_after", DEFAULT_GAP if i < len(segments) - 1 else 0))
         mp3 = out_dir / f"{seg_id}.mp3"
-        res = subprocess.run(
-            [TTS, "speak", "--voice", args.voice, "--language", args.language,
-             "--speed", str(speed), "--output", str(mp3), "--text-stdin"],
-            input=text, capture_output=True, text=True)
-        if res.returncode != 0 or not mp3.exists():
+        if args.merge_only:
+            import shutil
+            shutil.copy(seg["audio"], mp3)
+            res = None
+        else:
+            res = subprocess.run(
+                [TTS, "speak", "--voice", args.voice, "--language", args.language,
+                 "--speed", str(speed), "--output", str(mp3), "--text-stdin"],
+                input=text, capture_output=True, text=True)
+        if (res is not None and res.returncode != 0) or not mp3.exists():
             print(f"段 {seg_id} 合成失败：{res.stderr[-300:]}", file=sys.stderr)
             return 1
         dur = duration(mp3)
