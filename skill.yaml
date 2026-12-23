@@ -1,0 +1,5 @@
+name: "concat_video_editing"
+title: "Concat Video Editing"
+description: "剪视频、全自动剪辑、加字幕、加配音、做封面、导出成片（抖音竖屏视频剪辑制作）：Edit user video with the local Concat editor (开源剪映), including cuts, titles, captions, effects and export, when the user asks for automatic or programmatic video editing. Skip viral content breakdown/analysis (viral_content_breakdown) and AI video generation (muse_video_generation)."
+category: "Work and knowledge"
+include_in_prompt: true
