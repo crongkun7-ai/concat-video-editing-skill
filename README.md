@@ -5,6 +5,12 @@
 转场、标题、字幕、配音、封面、导出、验收，一条龙。专为抖音竖屏数码教程类
 内容打磨，所有功能结论都来自真实素材实测，不吹牛。
 
+## Pro edition
+
+Invited by the Agensi team, a Pro edition is available on Agensi: environment doctor, automatic rough cut, multi-platform export, export fallback, caption tools, five templates and QA. Launch deal 30% off for 7 days.
+
+https://www.agensi.io/r/CREATOR20777058
+
 ## 包含什么功能（已实测）
 
 - **剪辑**：导入、拼接、裁剪、变速（1.5 倍实测）、关键帧推镜动画、局部放大标注
